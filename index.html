@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El conocimiento no te hace sabio — @majeokey</title>
+  <meta name="description" content="Una advertencia de hace miles de años que hoy es más real que nunca." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet" />
+  <style>
+/* ══════════════════════════════════════════
+   CSS VARIABLES
+══════════════════════════════════════════ */
+:root {
+  --bg: #0D0D0D;
+  --text: #FFFFFF;
+  --muted: #888888;
+  --dim: #444444;
+  --accent: #C8B97A; /* warm gold — editorial */
+  --border: rgba(255,255,255,0.08);
+  --max-w: 720px;
+  --max-w-wide: 960px;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Syne', sans-serif;
+  --font-mono: 'DM Mono', monospace;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ══════════════════════════════════════════
+   RESET & BASE
+══════════════════════════════════════════ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* ══════════════════════════════════════════
+   PROGRESS BAR
+══════════════════════════════════════════ */
+.progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 1px;
+  background: var(--accent);
+  z-index: 100;
+  width: 0%;
+  transition: width 0.1s linear;
+}
+
+/* ══════════════════════════════════════════
+   SCROLL LINE
+══════════════════════════════════════════ */
+.scroll-line {
+  position: fixed;
+  left: 28px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    var(--border) 15%,
+    var(--border) 85%,
+    transparent 100%
+  );
+  z-index: 10;
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  .scroll-line { display: none; }
+}
+
+/* ══════════════════════════════════════════
+   REVEAL ANIMATIONS
+══════════════════════════════════════════ */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ══════════════════════════════════════════
+   UTILITY
+══════════════════════════════════════════ */
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 2rem;
+}
+
+/* ══════════════════════════════════════════
+   SECTION BASE
+══════════════════════════════════════════ */
+.section {
+  padding: 100px 24px;
+  border-top: 1px solid var(--border);
+}
+
+.section__inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding-left: 40px;
+}
+
+@media (max-width: 768px) {
+  .section { padding: 72px 24px; }
+  .section__inner { padding-left: 0; }
+}
+
+.section__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 7vw, 4.5rem);
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  margin-bottom: 2.5rem;
+}
+
+.section__title em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.section__body {
+  font-size: 1.05rem;
+  color: var(--muted);
+  line-height: 1.8;
+  margin-bottom: 2rem;
+}
+
+/* ══════════════════════════════════════════
+   HERO
+══════════════════════════════════════════ */
+.hero {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 120px 24px 80px;
+  position: relative;
+}
+
+.hero__inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding-left: 40px;
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .hero__inner { padding-left: 0; }
+}
+
+.hero__tag {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 2.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.hero__tag::before {
+  content: '';
+  display: block;
+  width: 24px;
+  height: 1px;
+  background: var(--accent);
+}
+
+.hero__title {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 11vw, 7.5rem);
+  font-weight: 300;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  margin-bottom: 2rem;
+}
+
+.hero__title em {
+  font-style: italic;
+  color: var(--muted);
+}
+
+.hero__subtitle {
+  font-family: var(--font-sans);
+  font-size: clamp(0.85rem, 2vw, 1rem);
+  color: var(--muted);
+  letter-spacing: 0.03em;
+  line-height: 1.7;
+  margin-bottom: 2.5rem;
+}
+
+.hero__body {
+  font-size: clamp(1rem, 2.5vw, 1.15rem);
+  line-height: 1.85;
+  color: rgba(255,255,255,0.75);
+  margin-bottom: 3rem;
+  max-width: 480px;
+}
+
+/* CTA */
+.cta {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  color: var(--text);
+  text-decoration: none;
+  border-bottom: 1px solid var(--dim);
+  padding-bottom: 3px;
+  transition: border-color 0.3s, color 0.3s;
+}
+
+.cta:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.cta--large {
+  font-size: 0.9rem;
+  margin-top: 3rem;
+  display: inline-block;
+}
+
+/* Counter */
+.hero__counter {
+  position: fixed;
+  right: 28px;
+  bottom: 36px;
+  text-align: right;
+  z-index: 10;
+}
+
+.hero__counter-num {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 2.8rem;
+  font-weight: 300;
+  color: rgba(255,255,255,0.12);
+  line-height: 1;
+}
+
+.hero__counter-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.15);
+  max-width: 120px;
+  margin-top: 4px;
+  line-height: 1.4;
+}
+
+@media (max-width: 768px) {
+  .hero__counter { display: none; }
+}
+
+/* ══════════════════════════════════════════
+   SECTION QUOTE
+══════════════════════════════════════════ */
+.section--quote {
+  background: #0A0A0A;
+}
+
+.quote {
+  border-left: 1px solid var(--accent);
+  padding-left: 2rem;
+  margin: 2rem 0 2.5rem;
+}
+
+.quote p {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 3vw, 1.5rem);
+  font-weight: 300;
+  line-height: 1.75;
+  color: rgba(255,255,255,0.85);
+  margin-bottom: 1.25rem;
+  font-style: italic;
+}
+
+.quote p:last-child { margin-bottom: 0; }
+
+.quote strong {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.quote__attr {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+/* ══════════════════════════════════════════
+   SECTION PRESENT — DEPEND LIST
+══════════════════════════════════════════ */
+.depend-list {
+  list-style: none;
+  margin: 1.5rem 0 2.5rem;
+}
+
+.depend-list li {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 1.1rem;
+  transition: color 0.3s;
+}
+
+.depend-list li::before {
+  content: attr(data-icon);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--muted);
+  width: 24px;
+  text-align: center;
+  flex-shrink: 0;
+  letter-spacing: 0;
+}
+
+.depend-list li:last-child { border-bottom: none; }
+
+.insight {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 2.5rem;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.02);
+}
+
+.insight__line {
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 2.5vw, 1.3rem);
+  font-style: italic;
+  color: rgba(255,255,255,0.6);
+  line-height: 1.5;
+}
+
+.insight__line--accent {
+  color: var(--text);
+  font-size: clamp(1.2rem, 3vw, 1.65rem);
+  color: var(--accent);
+}
+
+/* ══════════════════════════════════════════
+   SECTION GRID
+══════════════════════════════════════════ */
+.section--grid .section__inner {
+  max-width: var(--max-w-wide);
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  margin-top: 2rem;
+}
+
+@media (max-width: 640px) {
+  .grid-3 { grid-template-columns: 1fr; }
+}
+
+.grid-card {
+  background: var(--bg);
+  padding: 2.5rem 2rem;
+  transition: background 0.3s;
+}
+
+.grid-card:hover {
+  background: #111111;
+}
+
+.grid-card__num {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--dim);
+  letter-spacing: 0.1em;
+  margin-bottom: 1.5rem;
+}
+
+.grid-card__title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1.25;
+  margin-bottom: 1rem;
+  color: var(--text);
+}
+
+.grid-card__body {
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+/* ══════════════════════════════════════════
+   SECTION ILLUSION
+══════════════════════════════════════════ */
+.illusion-list {
+  margin: 2rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.illusion-item {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+.illusion-item:first-child { border-top: 1px solid var(--border); }
+
+.illusion-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+.illusion-item strong { color: var(--accent); font-weight: 600; }
+
+.danger-block {
+  margin-top: 3rem;
+  padding: 2.5rem;
+  background: rgba(200, 185, 122, 0.04);
+  border: 1px solid rgba(200, 185, 122, 0.18);
+}
+
+.danger-block__label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 1rem;
+}
+
+.danger-block__text {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 6vw, 4rem);
+  font-weight: 300;
+  font-style: italic;
+  color: var(--accent);
+  line-height: 1;
+}
+
+/* ══════════════════════════════════════════
+   SECTION CHECKLIST
+══════════════════════════════════════════ */
+.section--check { background: #0A0A0A; }
+
+.checklist {
+  margin: 2rem 0 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.check-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.2rem 0;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  user-select: none;
+}
+
+.check-item:first-child { border-top: 1px solid var(--border); }
+
+.check-item input[type="checkbox"] {
+  display: none;
+}
+
+.check-box {
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--dim);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.3s, background 0.3s;
+}
+
+.check-item input:checked + .check-box {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.check-item input:checked + .check-box::after {
+  content: '';
+  display: block;
+  width: 5px;
+  height: 9px;
+  border-right: 1.5px solid #0D0D0D;
+  border-bottom: 1.5px solid #0D0D0D;
+  transform: rotate(45deg) translate(-1px, -1px);
+}
+
+.check-text {
+  font-size: 1rem;
+  line-height: 1.5;
+  transition: color 0.3s;
+}
+
+.check-item:has(input:checked) .check-text {
+  color: var(--muted);
+}
+
+.diagnosis-result {
+  padding: 2.5rem;
+  border: 1px solid var(--border);
+  opacity: 0.4;
+  transition: opacity 0.5s var(--ease);
+}
+
+.diagnosis-result.active { opacity: 1; }
+
+.diagnosis-result__if {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 1rem;
+}
+
+.diagnosis-result__main {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 5vw, 2.5rem);
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1.2;
+}
+
+.diagnosis-result__main--accent { color: var(--accent); }
+
+/* ══════════════════════════════════════════
+   SECTION CHANGE — STEPS
+══════════════════════════════════════════ */
+.steps {
+  margin-top: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.step {
+  display: flex;
+  align-items: flex-start;
+  gap: 2rem;
+  padding: 1.8rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.step:first-child { border-top: 1px solid var(--border); }
+
+.step__num {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--dim);
+  padding-top: 4px;
+  flex-shrink: 0;
+  width: 20px;
+}
+
+.step__content h3 {
+  font-family: var(--font-sans);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.2rem;
+}
+
+.step__content p {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* ══════════════════════════════════════════
+   SECTION MANIFESTO
+══════════════════════════════════════════ */
+.section--manifesto {
+  background: #080808;
+  padding: 120px 24px;
+}
+
+.manifesto-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.manifesto-line {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 3rem 0;
+}
+
+.manifesto-sep {
+  width: 40px;
+  height: 1px;
+  background: var(--border);
+}
+
+.ml-no {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.ml-lo {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 6vw, 4rem);
+  font-weight: 300;
+  font-style: italic;
+  color: rgba(255,255,255,0.25);
+  line-height: 1.1;
+  text-decoration: line-through;
+  text-decoration-color: var(--dim);
+}
+
+.ml-si {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 6vw, 4rem);
+  font-weight: 300;
+  font-style: italic;
+  color: var(--text);
+  line-height: 1.1;
+}
+
+/* ══════════════════════════════════════════
+   SECTION CLOSE
+══════════════════════════════════════════ */
+.section--close {
+  padding-bottom: 140px;
+}
+
+.close-text {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 3.5vw, 2rem);
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1.7;
+  color: rgba(255,255,255,0.7);
+}
+
+.close-text--gap { margin-top: 2rem; }
+
+/* ══════════════════════════════════════════
+   BRAND BLOCK
+══════════════════════════════════════════ */
+.brand-block {
+  margin-top: 5rem;
+  padding-top: 2.5rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5rem;
+}
+
+.brand-block__line {
+  width: 1px;
+  height: 56px;
+  background: var(--accent);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.brand-block__link {
+  text-decoration: none;
+  color: inherit;
+  flex: 1;
+}
+
+.brand-block__handle {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  margin-bottom: 0.25rem;
+  transition: color 0.3s;
+}
+
+.brand-block__link:hover .brand-block__handle { color: var(--accent); }
+
+.brand-block__sub {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.brand-block__icon {
+  color: var(--muted);
+  flex-shrink: 0;
+  margin-top: 4px;
+  transition: color 0.3s;
+}
+
+.brand-block__link:hover ~ .brand-block__icon { color: var(--text); }
+
+/* ══════════════════════════════════════════
+   SELECTION
+══════════════════════════════════════════ */
+::selection {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+/* ══════════════════════════════════════════
+   SCROLLBAR
+══════════════════════════════════════════ */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--dim); }
+::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+
+  </style>
+</head>
+<body>
+
+  <!-- SCROLL LINE -->
+  <div class="scroll-line" id="scrollLine"></div>
+
+  <!-- PROGRESS -->
+  <div class="progress-bar" id="progressBar"></div>
+
+  <!-- ══════════════════════════════════════════
+       HERO
+  ══════════════════════════════════════════ -->
+  <section class="hero" id="hero">
+    <div class="hero__inner">
+      <div class="hero__tag reveal" data-delay="0">Manifiesto</div>
+
+      <h1 class="hero__title reveal" data-delay="100">
+        El conocimiento<br />
+        <em>no te hace</em><br />
+        sabio
+      </h1>
+
+      <p class="hero__subtitle reveal" data-delay="200">
+        Una advertencia de hace miles de años<br />que hoy es más real que nunca
+      </p>
+
+      <p class="hero__body reveal" data-delay="300">
+        Vivimos en la era donde todo está disponible,<br />
+        pero casi nada es comprendido.<br /><br />
+        Nunca fue tan fácil acceder al conocimiento.<br />
+        Nunca fue tan difícil ser sabio.
+      </p>
+
+      <a href="#section-quote" class="cta reveal" data-delay="400">
+        <span>→ Quiero entender de verdad</span>
+      </a>
+    </div>
+
+    <div class="hero__counter reveal" data-delay="500">
+      <span class="hero__counter-num" id="counterNum">0</span>
+      <span class="hero__counter-label">años sin aprender a aprender</span>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       SECTION 1 — CITA ORIGINAL
+  ══════════════════════════════════════════ -->
+  <section class="section section--quote" id="section-quote">
+    <div class="section__inner">
+      <div class="label reveal" data-delay="0">Fedro — Platón · ~370 a.C.</div>
+
+      <blockquote class="quote reveal" data-delay="100">
+        <p>
+          "Ingenioso Teut —respondió el rey—, el genio que inventa las artes no está en el caso que la sabiduría que aprecia las ventajas y las desventajas que deben resultar de su aplicación.
+        </p>
+        <p>
+          Padre de la escritura, has atribuido a tu invención todo lo contrario de sus efectos verdaderos. Ella no producirá sino el olvido en las almas de los que la conozcan, haciéndoles despreciar la memoria.
+        </p>
+        <p>
+          Tú no has encontrado un medio de cultivar la memoria, sino de despertar reminiscencias; y das a tus discípulos la <strong>sombra de la ciencia</strong> y no la ciencia misma.
+        </p>
+        <p>
+          Porque cuando vean que pueden aprender muchas cosas sin maestro, se tendrán ya por sabios, y no serán más que ignorantes, en su mayor parte, y <strong>falsos sabios insoportables en el comercio de la vida.</strong>"
+        </p>
+      </blockquote>
+
+      <div class="quote__attr reveal" data-delay="200">
+        — El Rey Thamus a Teut, inventor de la escritura
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       SECTION 2 — TRADUCCIÓN AL PRESENTE
+  ══════════════════════════════════════════ -->
+  <section class="section section--present">
+    <div class="section__inner">
+      <h2 class="section__title reveal" data-delay="0">
+        Esto no habla de escritura…<br /><em>habla de nosotros</em>
+      </h2>
+
+      <p class="section__body reveal" data-delay="100">
+        Hoy no dependemos de la escritura.
+      </p>
+
+      <ul class="depend-list reveal" data-delay="150">
+        <li data-icon="G">Google</li>
+        <li data-icon="AI">Inteligencia Artificial</li>
+        <li data-icon="∞">Redes sociales</li>
+        <li data-icon="↻">Contenido infinito</li>
+      </ul>
+
+      <div class="insight reveal" data-delay="250">
+        <span class="insight__line">Pero el problema sigue siendo el mismo:</span>
+        <span class="insight__line insight__line--accent">Creemos que saber acceder es lo mismo que saber.</span>
+        <span class="insight__line">Y no lo es.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       SECTION 3 — EL PROBLEMA REAL (GRID)
+  ══════════════════════════════════════════ -->
+  <section class="section section--grid">
+    <div class="section__inner">
+      <div class="label reveal" data-delay="0">El problema real</div>
+
+      <div class="grid-3">
+        <div class="grid-card reveal" data-delay="50">
+          <div class="grid-card__num">01</div>
+          <h3 class="grid-card__title">Acceso<br />≠ Comprensión</h3>
+          <p class="grid-card__body">Tener información no significa integrarla.</p>
+        </div>
+        <div class="grid-card reveal" data-delay="150">
+          <div class="grid-card__num">02</div>
+          <h3 class="grid-card__title">Velocidad<br />≠ Profundidad</h3>
+          <p class="grid-card__body">Consumir rápido destruye la capacidad de pensar.</p>
+        </div>
+        <div class="grid-card reveal" data-delay="250">
+          <div class="grid-card__num">03</div>
+          <h3 class="grid-card__title">Repetición<br />≠ Sabiduría</h3>
+          <p class="grid-card__body">Compartir frases no es vivirlas.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       SECTION 4 — EFECTO INVISIBLE
+  ══════════════════════════════════════════ -->
+  <section class="section section--illusion">
+    <div class="section__inner">
+      <h2 class="section__title reveal" data-delay="0">
+        La ilusión<br /><em>del saber</em>
+      </h2>
+
+      <p class="section__body reveal" data-delay="100">
+        Cuanto más acceso tienes,<br />
+        más fácil es engañarte a ti mismo.
+      </p>
+
+      <div class="illusion-list reveal" data-delay="150">
+        <div class="illusion-item">
+          <span class="illusion-dot"></span>
+          <span>Puedes <strong>responder</strong> sin entender</span>
+        </div>
+        <div class="illusion-item">
+          <span class="illusion-dot"></span>
+          <span>Puedes <strong>opinar</strong> sin experiencia</span>
+        </div>
+        <div class="illusion-item">
+          <span class="illusion-dot"></span>
+          <span>Puedes <strong>enseñar</strong> sin haber vivido</span>
+        </div>
+      </div>
+
+      <div class="danger-block reveal" data-delay="250">
+        <span class="danger-block__label">Y eso crea algo peligroso:</span>
+        <span class="danger-block__text">Falsos sabios</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       SECTION 5 — DIAGNÓSTICO / CHECKLIST
+  ══════════════════════════════════════════ -->
+  <section class="section section--check">
+    <div class="section__inner">
+      <div class="label reveal" data-delay="0">Diagnóstico</div>
+      <h2 class="section__title reveal" data-delay="50">¿Te pasa esto?</h2>
+
+      <div class="checklist reveal" data-delay="100">
+        <label class="check-item">
+          <input type="checkbox" />
+          <span class="check-box"></span>
+          <span class="check-text">Sabes muchas cosas pero aplicas pocas</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" />
+          <span class="check-box"></span>
+          <span class="check-text">Consumes contenido constantemente</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" />
+          <span class="check-box"></span>
+          <span class="check-text">Sientes que "deberías estar mejor" con todo lo que sabes</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" />
+          <span class="check-box"></span>
+          <span class="check-text">Explicas ideas que aún no viviste</span>
+        </label>
+      </div>
+
+      <div class="diagnosis-result reveal" data-delay="200" id="diagnosisResult">
+        <p class="diagnosis-result__if">Si respondiste sí a 2 o más…</p>
+        <p class="diagnosis-result__main">No te falta información.</p>
+        <p class="diagnosis-result__main diagnosis-result__main--accent">Te falta integración.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       SECTION 6 — EL CAMBIO
+  ══════════════════════════════════════════ -->
+  <section class="section section--change">
+    <div class="section__inner">
+      <h2 class="section__title reveal" data-delay="0">
+        De consumidor<br /><em>a transformador</em>
+      </h2>
+
+      <div class="steps">
+        <div class="step reveal" data-delay="50">
+          <div class="step__num">1</div>
+          <div class="step__content">
+            <h3>Menos input</h3>
+            <p>más procesamiento</p>
+          </div>
+        </div>
+        <div class="step reveal" data-delay="100">
+          <div class="step__num">2</div>
+          <div class="step__content">
+            <h3>Menos teoría</h3>
+            <p>más acción</p>
+          </div>
+        </div>
+        <div class="step reveal" data-delay="150">
+          <div class="step__num">3</div>
+          <div class="step__content">
+            <h3>Menos velocidad</h3>
+            <p>más conciencia</p>
+          </div>
+        </div>
+        <div class="step reveal" data-delay="200">
+          <div class="step__num">4</div>
+          <div class="step__content">
+            <h3>Menos acumulación</h3>
+            <p>más transformación</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       SECTION 7 — NUEVA FORMA
+  ══════════════════════════════════════════ -->
+  <section class="section section--manifesto">
+    <div class="section__inner">
+      <div class="manifesto-lines">
+        <div class="manifesto-line reveal" data-delay="0">
+          <span class="ml-no">No eres</span>
+          <span class="ml-lo">lo que sabes</span>
+          <span class="ml-si">Eres lo que aplicas</span>
+        </div>
+        <div class="manifesto-sep reveal" data-delay="80"></div>
+        <div class="manifesto-line reveal" data-delay="120">
+          <span class="ml-no">No eres</span>
+          <span class="ml-lo">lo que consumes</span>
+          <span class="ml-si">Eres lo que transformas</span>
+        </div>
+        <div class="manifesto-sep reveal" data-delay="180"></div>
+        <div class="manifesto-line reveal" data-delay="220">
+          <span class="ml-no">No eres</span>
+          <span class="ml-lo">lo que repites</span>
+          <span class="ml-si">Eres lo que encarnas</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       SECTION 8 — CIERRE
+  ══════════════════════════════════════════ -->
+  <section class="section section--close">
+    <div class="section__inner">
+      <p class="close-text reveal" data-delay="0">
+        La escritura no era el problema.<br />
+        La dependencia lo era.
+      </p>
+      <p class="close-text close-text--gap reveal" data-delay="100">
+        Hoy no es la tecnología el problema.<br />
+        Es cómo la usamos.
+      </p>
+
+      <a href="#hero" class="cta cta--large reveal" data-delay="200">
+        <span>→ Empezar a vivir lo que sé</span>
+      </a>
+
+      <!-- BRANDING -->
+      <div class="brand-block reveal" data-delay="300">
+        <div class="brand-block__line"></div>
+        <a href="https://x.com/majeokey" target="_blank" rel="noopener" class="brand-block__link">
+          <span class="brand-block__handle">@majeokey</span>
+          <span class="brand-block__sub">Seguime en X para más ideas que incomodan</span>
+        </a>
+        <svg class="brand-block__icon" viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
+          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.402 6.231H2.736l7.73-8.835L1.254 2.25H8.08l4.258 5.634L18.244 2.25Zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77Z"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <script>
+/* ══════════════════════════════════════════
+   script.js — El Peligro del Conocimiento Sin Alma
+   Minimal. No libraries. Pure performance.
+══════════════════════════════════════════ */
+
+(function () {
+  'use strict';
+
+  // ── PROGRESS BAR ────────────────────────
+  const progressBar = document.getElementById('progressBar');
+
+  function updateProgress() {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    progressBar.style.width = pct.toFixed(2) + '%';
+  }
+
+  // ── REVEAL ON SCROLL ────────────────────
+  const reveals = document.querySelectorAll('.reveal');
+
+  const revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          const delay = parseInt(el.dataset.delay || '0', 10);
+          setTimeout(() => {
+            el.classList.add('is-visible');
+          }, delay);
+          revealObserver.unobserve(el);
+        }
+      });
+    },
+    { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+  );
+
+  reveals.forEach((el) => revealObserver.observe(el));
+
+  // ── HERO COUNTER ────────────────────────
+  // Count up to ~2400 years (from ~370 BC to ~2025)
+  const counterEl = document.getElementById('counterNum');
+  if (counterEl) {
+    const target = 2395;
+    let current = 0;
+    const duration = 2200;
+    const startTime = performance.now();
+
+    function animateCounter(now) {
+      const elapsed = now - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      // ease out expo
+      const eased = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+      current = Math.round(eased * target);
+      counterEl.textContent = current.toLocaleString('es-AR');
+      if (progress < 1) requestAnimationFrame(animateCounter);
+    }
+
+    // Start counter when hero is in view
+    const heroObserver = new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting) {
+        requestAnimationFrame(animateCounter);
+        heroObserver.disconnect();
+      }
+    }, { threshold: 0.2 });
+
+    const hero = document.getElementById('hero');
+    if (hero) heroObserver.observe(hero);
+  }
+
+  // ── CHECKLIST INTERACTION ───────────────
+  const checkboxes = document.querySelectorAll('.check-item input[type="checkbox"]');
+  const diagnosisResult = document.getElementById('diagnosisResult');
+
+  function updateDiagnosis() {
+    if (!diagnosisResult) return;
+    const checked = Array.from(checkboxes).filter((c) => c.checked).length;
+    if (checked >= 2) {
+      diagnosisResult.classList.add('active');
+    } else {
+      diagnosisResult.classList.remove('active');
+    }
+  }
+
+  checkboxes.forEach((cb) => {
+    cb.addEventListener('change', updateDiagnosis);
+  });
+
+  // ── SCROLL EVENTS ────────────────────────
+  let ticking = false;
+
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      requestAnimationFrame(() => {
+        updateProgress();
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }, { passive: true });
+
+  // Initial progress update
+  updateProgress();
+
+  // ── SMOOTH ANCHOR SCROLL ────────────────
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener('click', function (e) {
+      const targetId = this.getAttribute('href');
+      if (targetId === '#') return;
+      const target = document.querySelector(targetId);
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // ── MANIFESTO LINE STAGGER ──────────────
+  // Extra stagger for manifesto section
+  const manifestoLines = document.querySelectorAll('.manifesto-line');
+  const manifestoObs = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        const spans = entry.target.querySelectorAll('span');
+        spans.forEach((span, i) => {
+          span.style.opacity = '0';
+          span.style.transform = 'translateY(16px)';
+          span.style.transition = `opacity 0.7s cubic-bezier(0.16,1,0.3,1) ${i * 80}ms, transform 0.7s cubic-bezier(0.16,1,0.3,1) ${i * 80}ms`;
+          setTimeout(() => {
+            span.style.opacity = '';
+            span.style.transform = '';
+          }, 10);
+        });
+        manifestoObs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.25 });
+
+  manifestoLines.forEach((line) => manifestoObs.observe(line));
+
+})();
+
+  </script>
+</body>
+</html>
